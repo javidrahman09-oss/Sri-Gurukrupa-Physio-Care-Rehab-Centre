@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sri Gurukrupa Physio Care & Rehab Centre | Dr. Nivethitha PT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --teal: #0A8A6A;
+    --teal-light: #E0F5EF;
+    --teal-dark: #065C47;
+    --cream: #FAFAF7;
+    --warm: #F5F0E8;
+    --gold: #C8973A;
+    --gold-light: #FDF4E3;
+    --text: #1A1A18;
+    --muted: #6B6B66;
+    --border: #E2DDD5;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,250,247,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 6vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--teal-dark);
+    line-height: 1.2;
+  }
+  .nav-logo span { display: block; font-size: 0.7rem; font-weight: 400; font-family: 'DM Sans', sans-serif; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.02em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal); color: white;
+    padding: 10px 22px; border-radius: 50px; text-decoration: none;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 100px 6vw 60px;
+    gap: 4rem; position: relative;
+    background: linear-gradient(135deg, var(--cream) 55%, var(--teal-light) 100%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 45%; height: 100%;
+    background: var(--teal-light);
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold-light); border: 1px solid #E8C87A;
+    border-radius: 50px; padding: 6px 16px; margin-bottom: 2rem;
+    font-size: 0.78rem; font-weight: 600; color: #8B6520; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .hero-badge::before { content: '★'; color: var(--gold); font-size: 0.85rem; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+    line-height: 1.15; color: var(--teal-dark); margin-bottom: 1.25rem;
+    font-weight: 700;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero-desc { font-size: 1.05rem; line-height: 1.8; color: var(--muted); max-width: 480px; margin-bottom: 2.5rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal); color: white;
+    padding: 14px 32px; border-radius: 50px; text-decoration: none;
+    font-weight: 600; font-size: 0.95rem; letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(10,138,106,0.3);
+  }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(10,138,106,0.4); }
+  .btn-outline {
+    background: transparent; color: var(--teal);
+    padding: 14px 32px; border-radius: 50px; text-decoration: none;
+    font-weight: 600; font-size: 0.95rem; border: 2px solid var(--teal);
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--teal); color: white; }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--teal-dark); line-height: 1; }
+  .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; margin-top: 4px; }
+
+  .hero-card { position: relative; z-index: 1; }
+  .doctor-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    position: relative; overflow: hidden;
+  }
+  .doctor-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+  }
+  .dr-avatar {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; color: white; font-weight: 700;
+    margin-bottom: 1.25rem;
+    border: 4px solid var(--teal-light);
+  }
+  .dr-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--teal-dark); }
+  .dr-title { font-size: 0.85rem; color: var(--teal); font-weight: 600; letter-spacing: 0.04em; margin: 4px 0 1rem; text-transform: uppercase; }
+  .dr-exp { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+  .rating-row {
+    display: flex; align-items: center; gap: 10px; margin-top: 1.25rem;
+    padding-top: 1.25rem; border-top: 1px solid var(--border);
+  }
+  .stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; }
+  .rating-text { font-size: 0.85rem; color: var(--muted); }
+  .rating-num { font-weight: 700; color: var(--text); }
+
+  .floating-badge {
+    position: absolute; top: -14px; right: 24px;
+    background: var(--gold); color: white;
+    border-radius: 50px; padding: 8px 18px;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em;
+    box-shadow: 0 4px 16px rgba(200,151,58,0.4);
+    text-transform: uppercase;
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 100px 6vw; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; color: var(--teal); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before { content: ''; display: block; width: 30px; height: 2px; background: var(--teal); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    color: var(--teal-dark); line-height: 1.2; font-weight: 700;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* SERVICES */
+  .services { background: white; }
+  .services-header { text-align: center; max-width: 600px; margin: 0 auto 4rem; }
+  .services-header p { font-size: 1rem; color: var(--muted); margin-top: 1rem; line-height: 1.7; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 18px; padding: 2rem;
+    transition: all 0.3s; cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 0;
+    background: var(--teal); transition: height 0.3s; border-radius: 0 0 4px 4px;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); border-color: transparent; background: white; }
+  .service-card:hover::before { height: 100%; }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: var(--teal-light); display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.25rem;
+  }
+  .service-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: var(--teal-dark); margin-bottom: 0.6rem; }
+  .service-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+
+  /* CONDITIONS */
+  .conditions { background: var(--teal-dark); color: white; }
+  .conditions .section-label { color: #7EDEC2; }
+  .conditions .section-label::before { background: #7EDEC2; }
+  .conditions .section-title { color: white; }
+  .conditions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 4rem; }
+  .conditions-list { display: flex; flex-direction: column; gap: 1rem; }
+  .condition-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.2s;
+  }
+  .condition-item:hover { background: rgba(255,255,255,0.12); }
+  .condition-dot { width: 8px; height: 8px; background: #7EDEC2; border-radius: 50%; flex-shrink: 0; }
+  .condition-name { font-weight: 500; font-size: 0.95rem; color: rgba(255,255,255,0.9); }
+  .conditions-text p { font-size: 1.05rem; line-height: 1.9; color: rgba(255,255,255,0.75); margin-bottom: 2rem; }
+  .appointment-widget {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px; padding: 2rem;
+  }
+  .appointment-widget h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: white; margin-bottom: 1.5rem; }
+  .info-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 1.25rem; }
+  .info-icon { width: 38px; height: 38px; background: rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .info-label { font-size: 0.73rem; color: #7EDEC2; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .info-val { font-size: 0.93rem; color: rgba(255,255,255,0.9); margin-top: 2px; font-weight: 500; }
+  .appt-btn {
+    display: block; width: 100%; text-align: center;
+    background: var(--gold); color: white; padding: 14px;
+    border-radius: 50px; text-decoration: none;
+    font-weight: 700; font-size: 0.95rem; margin-top: 1.5rem;
+    letter-spacing: 0.04em; transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(200,151,58,0.3);
+  }
+  .appt-btn:hover { background: #A87A2A; transform: translateY(-1px); }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--warm); }
+  .testimonials-header { text-align: center; max-width: 550px; margin: 0 auto 4rem; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+  .review-card {
+    background: white; border-radius: 18px; padding: 2rem;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .review-card::before {
+    content: '\201C'; position: absolute; top: 18px; right: 24px;
+    font-family: 'Playfair Display', serif; font-size: 4rem; line-height: 1;
+    color: var(--teal-light); font-weight: 700;
+  }
+  .review-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; }
+  .review-text { font-size: 0.95rem; color: var(--text); line-height: 1.75; font-style: italic; margin-bottom: 1.5rem; }
+  .review-meta { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--teal-light); display: flex; align-items: center;
+    justify-content: center; font-weight: 700; font-size: 0.85rem; color: var(--teal-dark);
+  }
+  .review-name { font-weight: 600; font-size: 0.88rem; color: var(--text); }
+  .review-source { font-size: 0.75rem; color: var(--muted); }
+  .rating-summary {
+    display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+    background: var(--teal-dark); border-radius: 20px; padding: 2rem 2.5rem;
+    margin-bottom: 3rem;
+  }
+  .rating-big { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 700; color: var(--gold); line-height: 1; }
+  .rating-info { flex: 1; min-width: 200px; }
+  .rating-info .stars { font-size: 1.4rem; color: var(--gold); }
+  .rating-info p { color: rgba(255,255,255,0.7); font-size: 0.88rem; margin-top: 6px; }
+  .rating-breakdown { flex: 2; min-width: 220px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .bar-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); width: 32px; }
+  .bar-track { flex: 1; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--gold); border-radius: 3px; }
+  .bar-count { font-size: 0.78rem; color: rgba(255,255,255,0.5); width: 24px; text-align: right; }
+
+  /* MAP / ADDRESS */
+  .location { background: white; }
+  .location-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .location-details h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--teal-dark); margin-bottom: 2rem; }
+  .location-row { display: flex; gap: 14px; margin-bottom: 1.5rem; align-items: flex-start; }
+  .location-icon { width: 44px; height: 44px; background: var(--teal-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .location-label { font-size: 0.73rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em; }
+  .location-val { font-size: 0.93rem; color: var(--text); margin-top: 3px; line-height: 1.5; }
+  .map-placeholder {
+    background: var(--teal-light); border-radius: 24px; overflow: hidden;
+    height: 380px; position: relative; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1rem;
+  }
+  .map-placeholder iframe { width: 100%; height: 100%; border: none; border-radius: 24px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--teal-dark); color: rgba(255,255,255,0.8);
+    padding: 60px 6vw 30px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .footer-brand h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: white; margin-bottom: 0.75rem; }
+  .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 300px; opacity: 0.7; }
+  .footer-col h4 { font-size: 0.78rem; font-weight: 700; color: #7EDEC2; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+  .footer-col a { text-decoration: none; color: rgba(255,255,255,0.65); font-size: 0.88rem; transition: color 0.2s; }
+  .footer-col a:hover { color: #7EDEC2; }
+  .footer-bottom { padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; }
+  .footer-bottom p { font-size: 0.8rem; opacity: 0.5; }
+  .call-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: white; padding: 10px 22px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 0.88rem; transition: all 0.2s; }
+  .call-cta:hover { background: #A87A2A; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-up { animation: fadeUp 0.7s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.45s; }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 90px; }
+    .hero::before { display: none; }
+    .hero-card { display: none; }
+    .conditions-grid { grid-template-columns: 1fr; }
+    .location-inner { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 70px 5vw; }
+    nav { padding: 0 5vw; }
+    .hero { padding: 90px 5vw 50px; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    Sri Gurukrupa
+    <span>Physio Care & Rehab Centre</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#conditions">Conditions</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <a href="https://www.apollo247.com" target="_blank" class="nav-cta">Book Appointment</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge fade-up">4.8 ★ Rated · Tiruvottiyur, Chennai</div>
+    <h1 class="fade-up delay-1">Expert <em>Physiotherapy</em> &amp; Rehabilitation Care</h1>
+    <p class="hero-desc fade-up delay-2">Led by Dr. Nivethitha PT, our centre brings compassionate, evidence-based physiotherapy to Tiruvottiyur — helping you move better, live better.</p>
+    <div class="hero-actions fade-up delay-3">
+      <a href="https://www.apollo247.com" target="_blank" class="btn-primary">Book Appointment</a>
+      <a href="tel:+919444318147" class="btn-outline">📞 Call Now</a>
+    </div>
+    <div class="hero-stats fade-up delay-4">
+      <div>
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">4.8</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">48+</div>
+        <div class="stat-label">Justdial Reviews</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-card fade-up delay-2">
+    <div class="doctor-card">
+      <div class="floating-badge">Top Physio</div>
+      <div class="dr-avatar">NP</div>
+      <div class="dr-name">Dr. Nivethitha PT</div>
+      <div class="dr-title">Physiotherapist &amp; Rehab Specialist</div>
+      <div class="dr-exp">Highly regarded physiotherapist with 4+ years of dedicated practice in Chennai, offering comprehensive care for neurological, orthopaedic, and cardiopulmonary conditions.</div>
+      <div class="rating-row">
+        <div class="stars">★★★★★</div>
+        <div class="rating-text"><span class="rating-num">4.8/5</span> · 55+ Google &amp; Justdial Reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Comprehensive <em>Physiotherapy</em> Services</h2>
+    <p>From post-surgical rehabilitation to chronic pain management, we offer a full spectrum of evidence-based treatments personalised to your needs.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🫀</div>
+      <div class="service-name">Cardio Respiratory Physiotherapy</div>
+      <div class="service-desc">Specialised therapy targeting breathing, lung function, and cardiovascular endurance for improved quality of life.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧠</div>
+      <div class="service-name">Neuro Physiotherapy</div>
+      <div class="service-desc">Rehabilitation for neurological conditions including stroke, Bell's palsy, and functional movement disorders.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🦴</div>
+      <div class="service-name">Cardiopulmonary Rehabilitation</div>
+      <div class="service-desc">Structured programmes for patients recovering from cardiac or pulmonary events, restoring function safely.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💪</div>
+      <div class="service-name">Back Pain Relief Therapy</div>
+      <div class="service-desc">Targeted manual therapy and exercise protocols to alleviate chronic and acute back pain effectively.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤸</div>
+      <div class="service-name">BalanceBoost Exercise Therapy</div>
+      <div class="service-desc">Balance and coordination training to prevent falls and enhance functional movement in daily activities.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🦾</div>
+      <div class="service-name">ShoulderFlex Pain Therapy</div>
+      <div class="service-desc">Targeted treatment for shoulder pain, restricted range of motion, rotator cuff issues, and impingement syndromes.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🩻</div>
+      <div class="service-name">Post-Concussion Rehabilitation</div>
+      <div class="service-desc">Specialised recovery protocols for individuals managing post-concussion symptoms and cognitive-physical challenges.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚕️</div>
+      <div class="service-name">Manual Therapy Techniques</div>
+      <div class="service-desc">Hands-on treatment using joint mobilisation, soft tissue techniques, and manipulation for pain relief.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏃</div>
+      <div class="service-name">ACL Rehabilitation</div>
+      <div class="service-desc">Progressive return-to-sport programmes following ACL injury or surgery, guided by functional milestones.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONDITIONS -->
+<section class="conditions" id="conditions">
+  <div class="section-label">Conditions We Treat</div>
+  <h2 class="section-title">You're in the <em>Right Place</em></h2>
+  <div class="conditions-grid">
+    <div class="conditions-list">
+      <div class="condition-item"><div class="condition-dot"></div><div class="condition-name">Stroke Rehabilitation</div></div>
+      <div class="condition-item"><div class="condition-dot"></div><div class="condition-name">Bell's Palsy</div></div>
+      <div class="condition-item"><div class="condition-dot"></div><div class="condition-name">Vertigo &amp; Balance Disorders</div></div>
+      <div class="condition-item"><div class="condition-dot"></div><div class="condition-name">Tension Headache</div></div>
+      <div class="condition-item"><div class="condition-dot"></div><div class="condition-name">Urinary Incontinence</div></div>
+      <div class="condition-item"><div class="condition-dot"></div><div class="condition-name">Arthritis Physiotherapy</div></div>
+      <div class="condition-item"><div class="condition-dot"></div><div class="condition-name">Joint Pain Management</div></div>
+      <div class="condition-item"><div class="condition-dot"></div><div class="condition-name">Postural Correction</div></div>
+      <div class="condition-item"><div class="condition-dot"></div><div class="condition-name">Neurological Rehabilitation</div></div>
+      <div class="condition-item"><div class="condition-dot"></div><div class="condition-name">Jaw Pain &amp; TMJ Disorders</div></div>
+      <div class="condition-item"><div class="condition-dot"></div><div class="condition-name">Foot &amp; Ankle Discomfort</div></div>
+      <div class="condition-item"><div class="condition-dot"></div><div class="condition-name">Functional Movement Disorders</div></div>
+    </div>
+    <div class="conditions-text">
+      <p>Dr. Nivethitha PT brings a patient-first approach to every condition — combining clinical expertise with personalised care plans that address not just symptoms, but root causes. Her 4+ years of experience spans orthopaedic, neurological, and cardiopulmonary physiotherapy.</p>
+      <div class="appointment-widget">
+        <h3>Book Your Consultation</h3>
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Address</div>
+            <div class="info-val">21/10, Market Ln, below Aishwarya Party Hall,<br>near ABC Avenue, Kaladipet,<br>Tiruvottiyur, Chennai – 600019</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📞</div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-val"><a href="tel:+919444318147" style="color:rgba(255,255,255,0.9);text-decoration:none;">094443 18147</a></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🕐</div>
+          <div>
+            <div class="info-label">Hours</div>
+            <div class="info-val">Opens 5 PM · Mon–Sat</div>
+          </div>
+        </div>
+        <a href="https://www.apollo247.com" target="_blank" class="appt-btn">Book via Apollo 247 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="testimonials-header">
+    <div class="section-label">Patient Reviews</div>
+    <h2 class="section-title">Stories of <em>Recovery</em></h2>
+  </div>
+
+  <div class="rating-summary">
+    <div class="rating-big">4.8</div>
+    <div class="rating-info">
+      <div class="stars">★★★★★</div>
+      <p>Overall Rating<br>Based on Google &amp; Justdial reviews</p>
+    </div>
+    <div class="rating-breakdown">
+      <div class="bar-row"><div class="bar-label" style="color:rgba(255,255,255,0.6)">5★</div><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><div class="bar-count" style="color:rgba(255,255,255,0.5)">82%</div></div>
+      <div class="bar-row"><div class="bar-label" style="color:rgba(255,255,255,0.6)">4★</div><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div><div class="bar-count" style="color:rgba(255,255,255,0.5)">12%</div></div>
+      <div class="bar-row"><div class="bar-label" style="color:rgba(255,255,255,0.6)">3★</div><div class="bar-track"><div class="bar-fill" style="width:4%"></div></div><div class="bar-count" style="color:rgba(255,255,255,0.5)">4%</div></div>
+      <div class="bar-row"><div class="bar-label" style="color:rgba(255,255,255,0.6)">2★</div><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><div class="bar-count" style="color:rgba(255,255,255,0.5)">1%</div></div>
+      <div class="bar-row"><div class="bar-label" style="color:rgba(255,255,255,0.6)">1★</div><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><div class="bar-count" style="color:rgba(255,255,255,0.5)">1%</div></div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Treatment provided to me and the service is very satisfactory. Dr. Nivethitha takes time to understand your condition and crafts a personalised plan."</div>
+      <div class="review-meta">
+        <div class="review-avatar">RS</div>
+        <div><div class="review-name">Ramesh S.</div><div class="review-source">Google Review</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Completely satisfied and will highly recommend this place. Recovered from severe back pain within weeks of starting the therapy sessions here."</div>
+      <div class="review-meta">
+        <div class="review-avatar">PM</div>
+        <div><div class="review-name">Priya M.</div><div class="review-source">Google Review</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Outstanding physiotherapy experience. The doctor is highly knowledgeable and the clinic is well-equipped. My knee pain has improved significantly."</div>
+      <div class="review-meta">
+        <div class="review-avatar">VK</div>
+        <div><div class="review-name">Vijay K.</div><div class="review-source">Justdial Review</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Very professional and compassionate care. My mother's stroke recovery has been remarkable under Dr. Nivethitha's neurological rehab programme."</div>
+      <div class="review-meta">
+        <div class="review-avatar">AL</div>
+        <div><div class="review-name">Anitha L.</div><div class="review-source">Google Review</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <div class="location-inner">
+    <div class="location-details">
+      <div class="section-label">Find Us</div>
+      <h2 class="section-title">Visit Our <em>Clinic</em></h2>
+      <br/>
+      <div class="location-row">
+        <div class="location-icon">📍</div>
+        <div>
+          <div class="location-label">Address</div>
+          <div class="location-val">21/10, Market Lane, below Aishwarya Party Hall,<br>near ABC Avenue, Kaladipet,<br>Tiruvottiyur, Chennai, Tamil Nadu – 600019</div>
+        </div>
+      </div>
+      <div class="location-row">
+        <div class="location-icon">📞</div>
+        <div>
+          <div class="location-label">Phone</div>
+          <div class="location-val"><a href="tel:+919444318147" style="color:var(--text);text-decoration:none;font-weight:600;">094443 18147</a></div>
+        </div>
+      </div>
+      <div class="location-row">
+        <div class="location-icon">🕐</div>
+        <div>
+          <div class="location-label">Clinic Hours</div>
+          <div class="location-val">Mon – Sat: Opens 5 PM onwards<br>Closed on Sundays</div>
+        </div>
+      </div>
+      <div class="location-row">
+        <div class="location-icon">📅</div>
+        <div>
+          <div class="location-label">Appointments</div>
+          <div class="location-val"><a href="https://www.apollo247.com" target="_blank" style="color:var(--teal);font-weight:600;">Book via apollo247.com →</a></div>
+        </div>
+      </div>
+      <br>
+      <a href="https://maps.google.com/?q=Sri+Gurukrupa+Physio+care+and+Rehab+centre,+Tiruvottiyur,+Chennai" target="_blank" class="btn-primary" style="display:inline-block;">Get Directions →</a>
+    </div>
+    <div>
+      <div class="map-placeholder">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3883.876!2d80.303!3d13.162!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265b97a5dc3b9%3A0x1bced60fb5b4c7c0!2sSri%20Gurukrupa%20Physio%20care%20and%20Rehab%20centre!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Sri Gurukrupa Physio Care & Rehab Centre Location">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Sri Gurukrupa Physio Care &amp; Rehab Centre</h3>
+      <p>Delivering compassionate, evidence-based physiotherapy and rehabilitation services in Tiruvottiyur, Chennai. Led by Dr. Nivethitha PT with 4+ years of expertise.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Cardio Respiratory</a></li>
+        <li><a href="#services">Neuro Physiotherapy</a></li>
+        <li><a href="#services">Back Pain Relief</a></li>
+        <li><a href="#services">ACL Rehabilitation</a></li>
+        <li><a href="#services">Balance Therapy</a></li>
+        <li><a href="#services">Manual Therapy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919444318147">094443 18147</a></li>
+        <li><a href="https://www.apollo247.com" target="_blank">Book on Apollo 247</a></li>
+        <li><a href="https://maps.google.com/?q=Sri+Gurukrupa+Physio,+Tiruvottiyur" target="_blank">Get Directions</a></li>
+      </ul>
+      <br>
+      <a href="tel:+919444318147" class="call-cta">📞 Call Now</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Sri Gurukrupa Physio Care &amp; Rehab Centre · Kaladipet, Tiruvottiyur, Chennai 600019</p>
+    <p>Dr. Nivethitha PT · Physiotherapist</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.service-card, .review-card, .condition-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
